@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --clr-bg: #f8f7f4;
+  --clr-surface: #ffffff;
+  --clr-border: #e8e4dc;
+  --clr-text: #1a1a1a;
+  --clr-muted: #6b6b6b;
+  --clr-accent: #2d6a4f;
+  --clr-accent-light: #e8f5f0;
+  --clr-accent-dark: #1b4332;
+  --clr-warn: #c0392b;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.bv-nav {
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 0.75rem 0;
+}
+
+/* Book cards */
+.book-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border) !important;
+  border-radius: var(--radius) !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+  overflow: hidden;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Category chips */
+.chip {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1.5px solid var(--clr-border);
+  background: white;
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.chip:hover,
+.chip.active {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-light);
+  color: var(--clr-accent);
+}
+
+/* Form inputs */
+.bv-input {
+  border: 1.5px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color .2s;
+  background: white;
+  color: var(--clr-text);
+  width: 100%;
+  display: block;
+}
+.bv-input:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12);
+}
+
+/* Page animation */
+.page-enter {
+  animation: fadeUp .3s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-bg); }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
